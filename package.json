@@ -1,0 +1,28 @@
+{
+  "name": "appointmentbookingapp",
+  "version": "1.0.0",
+  "description": "The Appointment Booking System is a web app that lets customers of a small service business, such as a clinic, salon or tutoring centre, book appointments online without calling or messaging. ",
+  "keywords": [
+    "express",
+    "postgresql",
+    "backend"
+  ],
+  "homepage": "https://github.com/Avii-756/Appointment-booking-app#readme",
+  "bugs": {
+    "url": "https://github.com/Avii-756/Appointment-booking-app/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Avii-756/Appointment-booking-app.git"
+  },
+  "license": "MIT",
+  "author": "avinash sil",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "dev": "node index.js"
+  },
+  "devDependencies": {
+    "prettier": "3.10.3"
+  }
+}
