@@ -1,5 +1,6 @@
 import bcrypt from 'bcrypt';
 import pool from '../db/index.js';
+import jwt from 'jsonwebtoken';
 
 export async function register(req, res) {
   const { name, email, password } = req.body;
@@ -30,4 +31,47 @@ export async function register(req, res) {
     console.error(err);
     res.status(500).json({ error: 'Something went wrong' });
   }
+}
+
+const cookieOptions = {
+  httpOnly: true,
+  sameSite: 'lax',
+  secure: process.env.NODE_ENV === 'production',
+  maxAge: 7 * 24 * 60 * 60 * 1000,
+};
+
+export async function login(req, res) {
+  const { email, password } = req.body;
+
+  if (typeof email !== 'string' || typeof password !== 'string' || !email.trim() || !password) {
+    return res.status(400).json({ error: 'Email and password are required' });
+  }
+
+  try {
+    const result = await pool.query(
+      'SELECT id, name, email, role, password_hash FROM users WHERE email = $1',
+      [email.trim().toLowerCase()]
+    );
+    const user = result.rows[0];
+    const valid = user && (await bcrypt.compare(password, user.password_hash));
+
+    if (!valid) {
+      return res.status(401).json({ error: 'Invalid email or password' });
+    }
+
+    const token = jwt.sign({ id: user.id, role: user.role }, process.env.JWT_SECRET, {
+      expiresIn: '7d',
+    });
+
+    res.cookie('token', token, cookieOptions);
+    res.json({ id: user.id, name: user.name, email: user.email, role: user.role });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Something went wrong' });
+  }
+}
+
+export function logout(req, res) {
+  res.clearCookie('token', { ...cookieOptions, maxAge: undefined });
+  res.json({ message: 'Logged out' });
 }
