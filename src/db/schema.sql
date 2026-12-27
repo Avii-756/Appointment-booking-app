@@ -39,3 +39,23 @@ CREATE TABLE IF NOT EXISTS time_off (
   end_at TIMESTAMPTZ NOT NULL,
   CHECK (end_at > start_at)
 );
+
+CREATE EXTENSION IF NOT EXISTS btree_gist;
+
+CREATE TABLE IF NOT EXISTS appointments (
+  id SERIAL PRIMARY KEY,
+  customer_id INTEGER NOT NULL REFERENCES users(id),
+  staff_id INTEGER NOT NULL REFERENCES users(id),
+  service_id INTEGER NOT NULL REFERENCES services(id),
+  start_at TIMESTAMPTZ NOT NULL,
+  end_at TIMESTAMPTZ NOT NULL,
+  status VARCHAR(20) NOT NULL DEFAULT 'booked'
+    CHECK (status IN ('booked', 'completed', 'cancelled', 'no_show')),
+  reminder_sent_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  CHECK (end_at > start_at),
+  CONSTRAINT no_double_booking EXCLUDE USING gist (
+    staff_id WITH =,
+    tstzrange(start_at, end_at) WITH &&
+  ) WHERE (status <> 'cancelled')
+);
