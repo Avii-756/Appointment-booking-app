@@ -6,6 +6,8 @@ import pool from './src/db/index.js';
 import authRoutes from './src/routes/authRoutes.js';
 import servicesRoutes from './src/routes/servicesRoutes.js';
 import staffRoutes from './src/routes/staffRoutes.js';
+import slotsRoutes from './src/routes/slotsRoutes.js';
+import appointmentsRoutes from './src/routes/appointmentsRoutes.js';
 
 const app = express();
 app.use(cors({ origin: 'http://localhost:5173', credentials: true }));
@@ -14,6 +16,8 @@ app.use(cookieParser());
 app.use('/auth', authRoutes);
 app.use('/services', servicesRoutes);
 app.use('/staff', staffRoutes);
+app.use('/slots', slotsRoutes);
+app.use('/appointments', appointmentsRoutes);
 
 app.get('/health', (req, res) => res.json({ status: 'ok' }));
 app.get('/db-test', async (req, res) => {
