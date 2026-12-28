@@ -136,3 +136,23 @@ td {
   text-align: left;
   border-bottom: 1px solid #e5e7eb;
 }
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.actions button {
+  padding: 6px 10px;
+  font-size: 14px;
+}
+
+button.danger {
+  background: #b91c1c;
+}
+
+.reschedule {
+  display: grid;
+  gap: 8px;
+  padding: 8px 0;
+}
