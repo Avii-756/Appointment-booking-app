@@ -51,3 +51,88 @@ button:disabled {
   margin: 0;
   color: #b91c1c;
 }
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.topbar nav {
+  display: flex;
+  gap: 16px;
+}
+
+.topbar div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.page {
+  padding: 0 16px;
+}
+
+.card.wide {
+  max-width: 720px;
+}
+
+.form-grid {
+  display: grid;
+  gap: 12px;
+}
+
+select {
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+  background: #fff;
+}
+
+button.secondary {
+  background: #e5e7eb;
+  color: #1a1a1a;
+}
+
+.slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.slots button {
+  background: #fff;
+  color: #2563eb;
+  border: 1px solid #2563eb;
+}
+
+.slots button:hover:not(:disabled) {
+  background: #2563eb;
+  color: #fff;
+}
+
+.success {
+  margin: 0;
+  color: #15803d;
+}
+
+.hint {
+  font-size: 13px;
+  color: #666;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 8px;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+}
