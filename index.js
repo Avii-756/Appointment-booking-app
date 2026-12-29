@@ -8,6 +8,8 @@ import servicesRoutes from './src/routes/servicesRoutes.js';
 import staffRoutes from './src/routes/staffRoutes.js';
 import slotsRoutes from './src/routes/slotsRoutes.js';
 import appointmentsRoutes from './src/routes/appointmentsRoutes.js';
+import cron from 'node-cron';
+import { sendDueReminders } from './src/utils/notifications.js';
 
 const app = express();
 app.use(cors({ origin: 'http://localhost:5173', credentials: true }));
@@ -32,3 +34,6 @@ app.get('/db-test', async (req, res) => {
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+cron.schedule('*/15 * * * *', () => {
+  sendDueReminders().catch((err) => console.error('Reminder job failed:', err.message));
+});

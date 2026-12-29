@@ -1,3 +1,4 @@
+import { notifyAppointment } from '../utils/notifications.js';
 import pool from '../db/index.js';
 import { getAvailableSlots, BUSINESS_TZ } from '../utils/slots.js';
 
@@ -32,6 +33,7 @@ export async function createAppointment(req, res) {
        RETURNING id, customer_id, staff_id, service_id, start_at, end_at, status`,
       [req.user.id, staffId, serviceId, start.toISOString(), end.toISOString()]
     );
+    notifyAppointment(inserted.rows[0].id, 'confirmed');
     res.status(201).json(inserted.rows[0]);
   } catch (err) {
     if (err.code === '23P01') {
@@ -162,6 +164,7 @@ export async function updateAppointment(req, res) {
          RETURNING id, staff_id, service_id, start_at, end_at, status`,
         [status, id]
       );
+      if (status === 'cancelled') notifyAppointment(id, 'cancelled');
       return res.json(updated.rows[0]);
     }
 
@@ -184,10 +187,12 @@ export async function updateAppointment(req, res) {
 
     const end = new Date(start.getTime() + result.durationMinutes * 60000);
     const updated = await pool.query(
-      `UPDATE appointments SET start_at = $1, end_at = $2 WHERE id = $3
+      `UPDATE appointments SET start_at = $1, end_at = $2, reminder_sent_at = NULL
+       WHERE id = $3
        RETURNING id, staff_id, service_id, start_at, end_at, status`,
       [start.toISOString(), end.toISOString(), id]
     );
+    notifyAppointment(id, 'rescheduled');
     res.json(updated.rows[0]);
   } catch (err) {
     if (err.code === '23P01') {
