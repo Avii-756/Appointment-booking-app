@@ -15,7 +15,10 @@ export default function Layout() {
               <Link to="/bookings">My bookings</Link>
             </>
           ) : (
-            <Link to="/calendar">Calendar</Link>
+            <>
+              <Link to="/calendar">Calendar</Link>
+              {user.role === 'admin' && <Link to="/services">Services</Link>}
+            </>
           )}
         </nav>
         <div>

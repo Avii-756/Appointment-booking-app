@@ -12,7 +12,10 @@ function todayString() {
 }
 
 function formatTime(iso) {
-  return new Date(iso).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  return new Date(iso).toLocaleTimeString([], {
+    hour: '2-digit',
+    minute: '2-digit',
+  });
 }
 
 function Reschedule({ appt, onDone }) {
@@ -49,7 +52,10 @@ function Reschedule({ appt, onDone }) {
     setError('');
     setBusy(true);
     try {
-      await api(`/appointments/${appt.id}`, { method: 'PATCH', body: { startAt } });
+      await api(`/appointments/${appt.id}`, {
+        method: 'PATCH',
+        body: { startAt },
+      });
       onDone();
     } catch (err) {
       setError(err.message);
@@ -70,7 +76,9 @@ function Reschedule({ appt, onDone }) {
       </label>
       {(error || slotsError) && <p className="error">{error || slotsError}</p>}
       {loading && <p>Loading...</p>}
-      {query && !loading && slots.length === 0 && <p>No open times on this date.</p>}
+      {query && !loading && slots.length === 0 && (
+        <p>No open times on this date.</p>
+      )}
       <div className="slots">
         {slots.map((iso) => (
           <button key={iso} disabled={busy} onClick={() => move(iso)}>
@@ -113,7 +121,10 @@ export default function MyBookings() {
     setError('');
     setBusyId(id);
     try {
-      await api(`/appointments/${id}`, { method: 'PATCH', body: { status: 'cancelled' } });
+      await api(`/appointments/${id}`, {
+        method: 'PATCH',
+        body: { status: 'cancelled' },
+      });
       setRefresh((r) => r + 1);
     } catch (err) {
       setError(err.message);
@@ -157,7 +168,9 @@ export default function MyBookings() {
                       <>
                         <button
                           className="secondary"
-                          onClick={() => setEditingId(editingId === a.id ? null : a.id)}
+                          onClick={() =>
+                            setEditingId(editingId === a.id ? null : a.id)
+                          }
                         >
                           {editingId === a.id ? 'Close' : 'Reschedule'}
                         </button>
@@ -185,7 +198,8 @@ export default function MyBookings() {
         </table>
       )}
       <p className="hint">
-        Changes are allowed up to 2 hours before the appointment. Times are shown in your device's time zone.
+        Changes are allowed up to 2 hours before the appointment. Times are
+        shown in your device's time zone.
       </p>
     </div>
   );

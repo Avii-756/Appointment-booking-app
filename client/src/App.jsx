@@ -6,6 +6,7 @@ import Calendar from './pages/Calendar';
 import MyBookings from './pages/MyBookings';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import Services from './pages/Services';
 
 function Protected({ children }) {
   const { user, loading } = useAuth();
@@ -20,7 +21,11 @@ function RoleOnly({ roles, children }) {
 
 function Home() {
   const { user } = useAuth();
-  return user.role === 'customer' ? <Book /> : <Navigate to="/calendar" replace />;
+  return user.role === 'customer' ? (
+    <Book />
+  ) : (
+    <Navigate to="/calendar" replace />
+  );
 }
 
 export default function App() {
@@ -49,6 +54,14 @@ export default function App() {
               element={
                 <RoleOnly roles={['staff', 'admin']}>
                   <Calendar />
+                </RoleOnly>
+              }
+            />
+            <Route
+              path="/services"
+              element={
+                <RoleOnly roles={['admin']}>
+                  <Services />
                 </RoleOnly>
               }
             />

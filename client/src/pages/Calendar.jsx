@@ -20,13 +20,21 @@ function startOfWeek(d) {
 }
 
 function formatTime(iso) {
-  return new Date(iso).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  return new Date(iso).toLocaleTimeString([], {
+    hour: '2-digit',
+    minute: '2-digit',
+  });
 }
 
 export default function Calendar() {
   const { user } = useAuth();
   const [weekStart, setWeekStart] = useState(() => startOfWeek(new Date()));
-  const [result, setResult] = useState({ query: null, appointments: [], error: '', now: 0 });
+  const [result, setResult] = useState({
+    query: null,
+    appointments: [],
+    error: '',
+    now: 0,
+  });
   const [refresh, setRefresh] = useState(0);
   const [busyId, setBusyId] = useState(null);
   const [error, setError] = useState('');
@@ -39,10 +47,12 @@ export default function Calendar() {
     let cancelled = false;
     api(query)
       .then((data) => {
-        if (!cancelled) setResult({ query, appointments: data, error: '', now: Date.now() });
+        if (!cancelled)
+          setResult({ query, appointments: data, error: '', now: Date.now() });
       })
       .catch((err) => {
-        if (!cancelled) setResult({ query, appointments: [], error: err.message, now: 0 });
+        if (!cancelled)
+          setResult({ query, appointments: [], error: err.message, now: 0 });
       });
     return () => {
       cancelled = true;
@@ -59,7 +69,8 @@ export default function Calendar() {
   }
 
   async function setStatus(id, status) {
-    if (status === 'cancelled' && !window.confirm('Cancel this appointment?')) return;
+    if (status === 'cancelled' && !window.confirm('Cancel this appointment?'))
+      return;
     setError('');
     setBusyId(id);
     try {
@@ -77,22 +88,37 @@ export default function Calendar() {
       <h1>{user.role === 'admin' ? 'All appointments' : 'My schedule'}</h1>
 
       <div className="toolbar">
-        <button className="secondary" onClick={() => setWeekStart(addDays(weekStart, -7))}>
+        <button
+          className="secondary"
+          onClick={() => setWeekStart(addDays(weekStart, -7))}
+        >
           Previous week
         </button>
-        <button className="secondary" onClick={() => setWeekStart(startOfWeek(new Date()))}>
+        <button
+          className="secondary"
+          onClick={() => setWeekStart(startOfWeek(new Date()))}
+        >
           This week
         </button>
-        <button className="secondary" onClick={() => setWeekStart(addDays(weekStart, 7))}>
+        <button
+          className="secondary"
+          onClick={() => setWeekStart(addDays(weekStart, 7))}
+        >
           Next week
         </button>
       </div>
       <p className="hint">
         {days[0].toLocaleDateString([], { day: 'numeric', month: 'short' })} to{' '}
-        {days[6].toLocaleDateString([], { day: 'numeric', month: 'short', year: 'numeric' })}
+        {days[6].toLocaleDateString([], {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric',
+        })}
       </p>
 
-      {(error || result.error) && <p className="error">{error || result.error}</p>}
+      {(error || result.error) && (
+        <p className="error">{error || result.error}</p>
+      )}
       {loading && <p>Loading...</p>}
 
       {!loading &&
@@ -101,7 +127,11 @@ export default function Calendar() {
           return (
             <section key={toDateString(day)} className="day">
               <h2>
-                {day.toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'short' })}
+                {day.toLocaleDateString([], {
+                  weekday: 'long',
+                  day: 'numeric',
+                  month: 'short',
+                })}
               </h2>
               {list.length === 0 && <p className="hint">No appointments</p>}
               {list.map((a) => {
@@ -112,7 +142,9 @@ export default function Calendar() {
                       <strong>
                         {formatTime(a.start_at)} to {formatTime(a.end_at)}
                       </strong>{' '}
-                      <span className={`badge ${a.status}`}>{a.status.replace('_', ' ')}</span>
+                      <span className={`badge ${a.status}`}>
+                        {a.status.replace('_', ' ')}
+                      </span>
                       <div>
                         {a.service} for {a.customer}
                         {user.role === 'admin' && <> with {a.staff}</>}
@@ -122,7 +154,10 @@ export default function Calendar() {
                       <div className="actions">
                         {isPast && (
                           <>
-                            <button disabled={busyId === a.id} onClick={() => setStatus(a.id, 'completed')}>
+                            <button
+                              disabled={busyId === a.id}
+                              onClick={() => setStatus(a.id, 'completed')}
+                            >
                               Completed
                             </button>
                             <button
