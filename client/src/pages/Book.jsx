@@ -10,7 +10,10 @@ function todayString() {
 }
 
 function formatTime(iso) {
-  return new Date(iso).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  return new Date(iso).toLocaleTimeString([], {
+    hour: '2-digit',
+    minute: '2-digit',
+  });
 }
 
 export default function Book() {
@@ -20,7 +23,11 @@ export default function Book() {
   const [serviceId, setServiceId] = useState('');
   const [staffId, setStaffId] = useState('');
   const [date, setDate] = useState('');
-  const [slotResult, setSlotResult] = useState({ query: null, slots: [], error: '' });
+  const [slotResult, setSlotResult] = useState({
+    query: null,
+    slots: [],
+    error: '',
+  });
   const [refresh, setRefresh] = useState(0);
   const [booking, setBooking] = useState(false);
   const [error, setError] = useState('');
@@ -61,7 +68,7 @@ export default function Book() {
   const slotsError = hasResult ? slotResult.error : '';
 
   const staffForService = staff.filter((s) =>
-    s.services.some((x) => x.id === Number(serviceId))
+    s.services.some((x) => x.id === Number(serviceId)),
   );
 
   async function book(startAt) {
@@ -71,7 +78,11 @@ export default function Book() {
     try {
       await api('/appointments', {
         method: 'POST',
-        body: { staffId: Number(staffId), serviceId: Number(serviceId), startAt },
+        body: {
+          staffId: Number(staffId),
+          serviceId: Number(serviceId),
+          startAt,
+        },
       });
       setMessage(`Booked for ${new Date(startAt).toLocaleString()}`);
     } catch (err) {
@@ -86,7 +97,10 @@ export default function Book() {
     return (
       <div className="card">
         <h1>Book an appointment</h1>
-        <p>Only customer accounts can book. Log in with a customer account to try this page.</p>
+        <p>
+          Only customer accounts can book. Log in with a customer account to try
+          this page.
+        </p>
       </div>
     );
   }
@@ -157,7 +171,9 @@ export default function Book() {
               ))}
             </div>
           )}
-          <p className="hint">Times are shown in your device's time zone. Click a time to book it.</p>
+          <p className="hint">
+            Times are shown in your device's time zone. Click a time to book it.
+          </p>
         </>
       )}
     </div>

@@ -156,3 +156,95 @@ button.danger {
   gap: 8px;
   padding: 8px 0;
 }
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.day {
+  margin-top: 16px;
+}
+
+.day h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.appt {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: #e5e7eb;
+}
+
+.badge.booked {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.badge.completed {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.badge.cancelled {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.badge.no_show {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+tr.inactive td {
+  opacity: 0.5;
+}
+
+fieldset {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+label.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hours-day {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.hours-day > strong {
+  width: 100px;
+}
+
+.hours-block {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
