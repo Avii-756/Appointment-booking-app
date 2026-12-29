@@ -22,7 +22,8 @@
   "scripts": {
   "dev": "nodemon index.js",
   "start": "node index.js",
-  "test": "vitest run"
+  "test": "vitest run",
+  "seed": "node src/db/seed.js"
   },
   "devDependencies": {
     "nodemon": "^3.1.14",

@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useState } from 'react';
 import { api } from '../api';
-import { useAuth } from '../AuthContext';
+import { useAuth } from '../auth';
 
 const CUTOFF_MS = 2 * 60 * 60 * 1000;
 
