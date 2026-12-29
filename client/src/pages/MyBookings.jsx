@@ -145,7 +145,8 @@ export default function MyBookings() {
       {appointments === null && !error && <p>Loading...</p>}
       {appointments && appointments.length === 0 && <p>No bookings yet.</p>}
       {appointments && appointments.length > 0 && (
-        <table>
+        <div className="table-scroll">
+          <table>
           <thead>
             <tr>
               <th>When</th>
@@ -196,6 +197,7 @@ export default function MyBookings() {
             ))}
           </tbody>
         </table>
+        </div>
       )}
       <p className="hint">
         Changes are allowed up to 2 hours before the appointment. Times are
