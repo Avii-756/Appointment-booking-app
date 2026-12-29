@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-import { AuthProvider, useAuth } from './AuthContext';
+import { AuthProvider } from './AuthContext';
+import { useAuth } from './auth';
 import Layout from './Layout';
 import Book from './pages/Book';
 import Calendar from './pages/Calendar';

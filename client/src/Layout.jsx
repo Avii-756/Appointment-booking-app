@@ -1,5 +1,5 @@
 import { Link, Outlet } from 'react-router-dom';
-import { useAuth } from './AuthContext';
+import { useAuth } from './auth';
 
 export default function Layout() {
   const { user, logout } = useAuth();

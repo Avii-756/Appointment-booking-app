@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api';
-import { useAuth } from '../AuthContext';
+import { useAuth } from '../auth';
 
 function toDateString(d) {
   const month = String(d.getMonth() + 1).padStart(2, '0');
