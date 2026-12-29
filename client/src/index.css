@@ -217,3 +217,34 @@ button.danger {
 tr.inactive td {
   opacity: 0.5;
 }
+
+fieldset {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+label.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hours-day {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.hours-day > strong {
+  width: 100px;
+}
+
+.hours-block {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}

@@ -18,6 +18,8 @@ export default function Layout() {
             <>
               <Link to="/calendar">Calendar</Link>
               {user.role === 'admin' && <Link to="/services">Services</Link>}
+              {user.role === 'admin' && <Link to="/staff">Staff</Link>}
+              <Link to="/hours">{user.role === 'admin' ? 'Staff hours' : 'My hours'}</Link>
             </>
           )}
         </nav>

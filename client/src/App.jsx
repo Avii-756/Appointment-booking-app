@@ -7,6 +7,8 @@ import MyBookings from './pages/MyBookings';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Services from './pages/Services';
+import Staff from './pages/Staff';
+import Hours from './pages/Hours';
 
 function Protected({ children }) {
   const { user, loading } = useAuth();
@@ -65,6 +67,22 @@ export default function App() {
                 </RoleOnly>
               }
             />
+            <Route
+              path="/staff"
+              element={
+                <RoleOnly roles={['admin']}>
+                  <Staff />
+                </RoleOnly>
+             }
+          />
+          <Route
+            path="/hours"
+            element={
+              <RoleOnly roles={['staff', 'admin']}>
+                <Hours />
+              </RoleOnly>
+            }
+          />
           </Route>
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
