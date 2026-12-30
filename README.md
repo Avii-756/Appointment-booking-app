@@ -24,7 +24,7 @@ Add your own screenshots to `docs/screenshots/` and update these lines.
 
 | Booking page | My bookings | Staff calendar |
 |---|---|---|
-| ![Booking](docs/screenshots/booking.png) | ![My bookings](docs/screenshots/my-bookings.png) | ![Calendar](docs/screenshots/calendar.png) |
+| ![Booking](docs/screenshots/booking.jpeg) | ![My bookings](docs/screenshots/my-bookings.jpeg) | ![Calendar](docs/screenshots/calendar.jpeg) |
 
 The database rejecting an overlapping appointment, even when the app is bypassed:
 
